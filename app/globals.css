@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* Custom animations for streaming tiles */
+@keyframes tileAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tileGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(147, 51, 234, 0.6);
+  }
+}
+
+@keyframes tileRunningGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+  }
+}
+
+@keyframes tileInputGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+  }
+}
+
+@keyframes thinkingPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.tile-appear {
+  animation: tileAppear 0.5s ease-out forwards;
+}
+
+.animate-pop-in {
+  animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.tile-glow {
+  animation: tileGlow 2s ease-in-out infinite;
+}
+
+.tile-running-glow {
+  animation: tileRunningGlow 2s ease-in-out infinite;
+}
+
+.tile-input-glow {
+  animation: tileInputGlow 2s ease-in-out infinite;
+}
+
+.thinking-pulse {
+  animation: thinkingPulse 1.5s ease-in-out infinite;
+}
+
+/* Smooth transitions for tile status changes */
+.tile-status-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Enhanced backdrop blur for tiles */
+.tile-backdrop {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Hide scrollbars for chat */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
+
+/* Responsive chat adjustments */
+@media (max-width: 768px) {
+  .chat-responsive {
+    width: 320px !important;
+  }
+  
+  .chat-toggle-responsive {
+    right: 0 !important;
+  }
+  
+  .action-buttons-responsive {
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .chat-responsive {
+    width: 340px !important;
+  }
+}
+
+/* Ensure tiles are draggable */
+.react-rnd {
+  position: absolute !important;
+  cursor: move;
+}
+
+.react-rnd:hover {
+  cursor: move;
+}
+
+/* Tile header should be draggable */
+.tile-header {
+  cursor: move;
+  user-select: none;
+}
+
+/* Chat tile animations */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Smooth transitions for chat tiles */
+.chat-tile-enter {
+  animation: popIn 0.3s ease-out;
+}
+
+.chat-tile-exit {
+  transition: all 0.2s ease-in;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* Enhanced drag handle styles */
+.chat-tile-header {
+  cursor: move;
+  user-select: none;
+}
+
+.chat-tile-header:active {
+  cursor: grabbing;
+}
+
+/* Smooth hover effects */
+.chat-tile-hover {
+  transition: all 0.2s ease-out;
+}
+
+.chat-tile-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Z-index transitions */
+.chat-tile {
+  transition: z-index 0.3s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+/* Ensure smooth animations */
+.chat-tile * {
+  transition: all 0.2s ease-out;
+}
+
+ 

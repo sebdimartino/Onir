@@ -23,6 +23,10 @@ export default function Workspace() {
     getTileCount: () => number;
     addNewChat: (prompt: string) => string;
     reopenChat: (tileId: string) => void;
+    zoomToFit: () => void;
+    resetView: () => void;
+    bringIntoView: (tileId: string, flashHighlight?: boolean) => void;
+    centerView: () => void;
   }>(null)
 
   // Close chat list when clicking outside

@@ -49,6 +49,12 @@ export interface Workspace {
   createdAt: Date
   chatTiles: ChatTile[]
   focusList: FocusItem[]
+  // Canvas transform state
+  canvasTransform: {
+    panX: number
+    panY: number
+    scale: number
+  }
 }
 
 interface WorkspaceContextType {
@@ -176,7 +182,13 @@ export const WorkspaceProvider: React.FC<WorkspaceProviderProps> = ({ children }
       name: legacyWorkspace.name,
       createdAt: legacyWorkspace.createdAt ? new Date(legacyWorkspace.createdAt) : now,
       chatTiles: allChatTiles,
-      focusList: mergedFocusList
+      focusList: mergedFocusList,
+      // Canvas transform state
+      canvasTransform: {
+        panX: 0,
+        panY: 0,
+        scale: 1
+      }
     }
   }, [])
 
@@ -211,7 +223,13 @@ export const WorkspaceProvider: React.FC<WorkspaceProviderProps> = ({ children }
               focusList: Array.isArray(ws.focusList) ? ws.focusList.map((item: any) => ({
                 ...item,
                 createdAt: item.createdAt ? new Date(item.createdAt) : new Date()
-              })) : []
+              })) : [],
+              // Canvas transform state
+              canvasTransform: ws.canvasTransform || {
+                panX: 0,
+                panY: 0,
+                scale: 1
+              }
             }
           })
           setWorkspaces(parsedWorkspaces)
@@ -237,7 +255,13 @@ export const WorkspaceProvider: React.FC<WorkspaceProviderProps> = ({ children }
             name: 'Life',
             createdAt: new Date(),
             chatTiles: [], // Start with no chat tiles
-            focusList: []
+            focusList: [],
+            // Canvas transform state
+            canvasTransform: {
+              panX: 0,
+              panY: 0,
+              scale: 1
+            }
           }
           setWorkspaces([defaultWorkspace])
           setCurrentWorkspace(defaultWorkspace)
@@ -252,7 +276,13 @@ export const WorkspaceProvider: React.FC<WorkspaceProviderProps> = ({ children }
           name: 'Life',
           createdAt: new Date(),
           chatTiles: [],
-          focusList: []
+          focusList: [],
+          // Canvas transform state
+          canvasTransform: {
+            panX: 0,
+            panY: 0,
+            scale: 1
+          }
         }
         setWorkspaces([defaultWorkspace])
         setCurrentWorkspace(defaultWorkspace)
@@ -290,7 +320,13 @@ export const WorkspaceProvider: React.FC<WorkspaceProviderProps> = ({ children }
           focusList: Array.isArray(ws.focusList) ? ws.focusList.map((item: any) => ({
             ...item,
             createdAt: item.createdAt instanceof Date ? item.createdAt.toISOString() : item.createdAt
-          })) : []
+          })) : [],
+          // Canvas transform state
+          canvasTransform: ws.canvasTransform || {
+            panX: 0,
+            panY: 0,
+            scale: 1
+          }
         }))
         localStorage.setItem('onir-workspaces', JSON.stringify(serializedWorkspaces))
       }
@@ -325,7 +361,13 @@ export const WorkspaceProvider: React.FC<WorkspaceProviderProps> = ({ children }
       name: trimmedName,
       createdAt: new Date(),
       chatTiles: [], // Start with no chat tiles
-      focusList: []
+      focusList: [],
+      // Canvas transform state
+      canvasTransform: {
+        panX: 0,
+        panY: 0,
+        scale: 1
+      }
     }
     
     setWorkspaces(prev => [...prev, newWorkspace])

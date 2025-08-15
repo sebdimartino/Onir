@@ -74,3 +74,21 @@ Open http://localhost:3000 and:
 - New chats spawn centered with safe insets; they pop in and come to front.
 - Items never overlap the bottom input or right drawers on spawn.
 - All content stays inside the chat (no separate plan/log/output windows).
+
+## Known Issues & Future Fixes
+
+### Tile Glitching Issue
+**Problem**: When moving or clicking a tile that's behind another one, other tiles briefly glitch and appear in the top-left corner for less than a second before returning to their correct positions.
+
+**Root Cause**: The issue appears to be related to `react-rnd` component's internal state management and unnecessary re-renders during tile sorting operations. When a tile is focused/moved, it triggers timestamp updates that cause all tiles to re-sort, leading to brief position glitches.
+
+**Attempted Fixes** (not fully resolved):
+- Added position change threshold checks to prevent unnecessary updates
+- Optimized focus handling to avoid re-sorting when tiles are already at the front
+- Added drag state tracking to prevent focus conflicts during drag operations
+
+**Future Investigation Needed**:
+- Investigate `react-rnd` component's internal state management
+- Consider alternative drag-and-drop libraries or custom implementation
+- Analyze React rendering cycles during tile position updates
+- Test with React DevTools Profiler to identify unnecessary re-renders

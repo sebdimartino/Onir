@@ -227,4 +227,26 @@ body {
   transition: all 0.2s ease-out;
 }
 
+/* Canvas touch behavior */
+.canvas-container {
+  touch-action: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.canvas-container * {
+  touch-action: none;
+}
+
+/* Smooth transitions for canvas transforms */
+.world-container {
+  transition: transform 0.2s ease-out;
+}
+
+.world-container.dragging {
+  transition: none;
+}
+
  
